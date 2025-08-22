@@ -1,0 +1,46 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Admin - Ana Sayfa";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1 class="display-4">Admin Paneline Hoş Geldiniz</h1>
+        <p class="lead">Yönetim işlemlerine aşağıdaki menüden ulaşabiliirsiniz.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <!-- Ürünler -->
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Ürünler</h5>
+                    <p class="card-text">Tüm ürünleri görüntüleyin, ekleyin veya düzenleyin.</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-primary">Ürünleri Yönet</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kategoriler -->
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Kategoriler</h5>
+                    <p class="card-text">Kategorileri ekleyin veya düzenleyin.</p>
+                    <a asp-controller="Category" asp-action="Index" class="btn btn-primary">Kategorileri Yönet</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stok Takip (İleride eklenecek) -->
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Stok Takibi</h5>
+                    <p class="card-text">Ürün stoklarını takip edin ve uyarıları görüntüleyin.</p>
+                    <button class="btn btn-secondary" disabled>Yakında</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
