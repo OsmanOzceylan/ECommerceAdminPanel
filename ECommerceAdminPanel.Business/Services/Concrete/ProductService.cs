@@ -10,21 +10,10 @@ namespace ECommerceAdminPanel.Business.Services.Concrete
     public class ProductService : IProductService
     {
         private readonly IProductRepository _repo;
+        public ProductService(IProductRepository repo) => _repo = repo;
 
-        public ProductService(IProductRepository repo)
-        {
-            _repo = repo;
-        }
-
-        public async Task<List<Product>> GetAllProductsAsync()
-        {
-            return await _repo.GetAllProductsAsync();
-        }
-
-        public async Task<Product> GetProductByIdAsync(int productId)
-        {
-            return await _repo.GetProductByIdAsync(productId);
-        }
+        public async Task<List<Product>> GetAllProductsAsync() => await _repo.GetAllProductsAsync();
+        public async Task<Product> GetProductByIdAsync(int productId) => await _repo.GetProductByIdAsync(productId);
 
         public async Task<bool> AddProductAsync(ProductRequestModel model)
         {
@@ -36,7 +25,6 @@ namespace ECommerceAdminPanel.Business.Services.Concrete
                 UnitsInStock = model.UnitsInStock,
                 ImageUrl = model.ImageUrl
             };
-
             return await _repo.AddProductAsync(entity);
         }
 
@@ -54,9 +42,6 @@ namespace ECommerceAdminPanel.Business.Services.Concrete
             return await _repo.UpdateProductAsync(entity);
         }
 
-        public async Task<bool> DeleteProductAsync(int productId)
-        {
-            return await _repo.DeleteProductAsync(productId);
-        }
+        public async Task<bool> DeleteProductAsync(int productId) => await _repo.DeleteProductAsync(productId);
     }
 }

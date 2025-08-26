@@ -3,9 +3,16 @@
     public static class ProductQueries
     {
         public const string GetAll = @"
-        SELECT p.ProductID, p.ProductName, p.CategoryID, c.CategoryName, p.UnitPrice, p.UnitsInStock, p.ImageUrl 
+        SELECT 
+        p.ProductID, 
+        p.ProductName, 
+        p.CategoryID, 
+        c.CategoryName, -- Kategori adı bulunamazsa bu değer NULL olur
+        p.UnitPrice, 
+        p.UnitsInStock, 
+        p.ImageUrl 
         FROM Products p 
-        INNER JOIN Categories c ON p.CategoryID = c.CategoryID";
+        LEFT JOIN Categories c ON p.CategoryID = c.CategoryID";
 
         public const string GetById = "SELECT * FROM Products WHERE ProductID=@ProductID";
         public const string Insert = "INSERT INTO Products(ProductName, CategoryID, UnitPrice, UnitsInStock, ImageUrl) VALUES(@ProductName, @CategoryID, @UnitPrice, @UnitsInStock, @ImageUrl)";

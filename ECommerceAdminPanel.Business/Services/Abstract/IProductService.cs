@@ -1,5 +1,5 @@
-﻿using ECommerceAdminPanel.Entities.Models;
-using ECommerceAdminPanel.Core.Models.Request;
+﻿using ECommerceAdminPanel.Core.Models.Request;
+using ECommerceAdminPanel.Entities.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -9,7 +9,6 @@ namespace ECommerceAdminPanel.Business.Services.Abstract
     {
         Task<List<Product>> GetAllProductsAsync();
         Task<Product> GetProductByIdAsync(int productId);
-
         Task<bool> AddProductAsync(ProductRequestModel model);
         Task<bool> UpdateProductAsync(int id, ProductRequestModel model);
         Task<bool> DeleteProductAsync(int productId);

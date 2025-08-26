@@ -1,4 +1,6 @@
 ﻿using ECommerceAdminPanel.Entities.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace ECommerceAdminPanel.DataAccess.Repositories.Abstract
 {

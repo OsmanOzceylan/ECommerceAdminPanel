@@ -17,11 +17,7 @@ namespace ECommerceAdminPanel.Web.Controllers
             _categoryService = categoryService;
         }
 
-        public async Task<IActionResult> Index()
-        {
-            var products = await _service.GetAllProductsAsync();
-            return View(products);
-        }
+        public async Task<IActionResult> Index() => View(await _service.GetAllProductsAsync());
 
         public async Task<IActionResult> Create()
         {
@@ -49,16 +45,14 @@ namespace ECommerceAdminPanel.Web.Controllers
             if (product == null) return NotFound();
 
             ViewBag.Categories = await _categoryService.GetAllCategoriesAsync();
-            var model = new ProductRequestModel
+            return View(new ProductRequestModel
             {
                 ProductName = product.ProductName,
                 CategoryID = product.CategoryID,
                 UnitPrice = product.UnitPrice,
                 UnitsInStock = product.UnitsInStock,
                 ImageUrl = product.ImageUrl
-            };
-
-            return View(model);
+            });
         }
 
         [HttpPost]

@@ -1,14 +1,16 @@
 using ECommerceAdminPanel.Business.Services.Abstract;
 using ECommerceAdminPanel.Business.Services.Concrete;
+using ECommerceAdminPanel.DataAccess;
 using ECommerceAdminPanel.DataAccess.Repositories.Abstract;
 using ECommerceAdminPanel.DataAccess.Repositories.Concrete;
+using Hangfire;
+using Hangfire.SqlServer;
+using ECommerceAdminPanel.Web.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Services
 builder.Services.AddControllersWithViews();
-
-// Session desteði ekliyoruz (login veya admin iþlemleri için)
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -17,15 +19,27 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-// Dependency injection: Services ve Repositories
-builder.Services.AddScoped<ICategoryService, CategoryService>();
+// DI
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
-builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<StockDbConnection>();
+builder.Services.AddScoped<IStockRepository, StockRepository>();
+builder.Services.AddScoped<IStockService, StockService>();
+
+// Hangfire
+builder.Services.AddHangfire(config =>
+    config.SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
+          .UseSimpleAssemblyNameTypeSerializer()
+          .UseRecommendedSerializerSettings()
+          .UseSqlServerStorage(builder.Configuration.GetConnectionString("StockDb"))
+);
+builder.Services.AddHangfireServer();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Middleware sýrasý çok önemli
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -34,12 +48,20 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
-
-app.UseSession(); // Session middleware
-
+app.UseSession();
 app.UseAuthorization();
+
+// Hangfire dashboard - AllowAll
+app.UseHangfireDashboard("/hangfire", new DashboardOptions
+{
+    Authorization = new[] { new MyAuthorizationFilter() }
+});
+
+// Recurring job
+RecurringJob.AddOrUpdate<IStockService>(
+    x => x.UpdateAllStocksAsync(), "*/10 * * * *"
+);
 
 app.MapControllerRoute(
     name: "default",
